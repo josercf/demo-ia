@@ -1,0 +1,17 @@
+{
+  "name": "payroll-tax-calculator-monorepo",
+  "version": "1.0.0",
+  "description": "Payroll Tax Calculator System",
+  "scripts": {
+    "prepare": "husky install",
+    "lint:backend": "cd backend && dotnet format --verify-no-changes",
+    "lint:frontend": "cd frontend/payroll-tax-calculator && npm run lint",
+    "test:backend": "cd backend && dotnet test",
+    "test:frontend": "cd frontend/payroll-tax-calculator && npm run test:headless",
+    "build:backend": "cd backend && dotnet build",
+    "build:frontend": "cd frontend/payroll-tax-calculator && npm run build"
+  },
+  "devDependencies": {
+    "husky": "^8.0.0"
+  }
+}

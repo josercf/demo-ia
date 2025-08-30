@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollTaxCalculator.Domain", "PayrollTaxCalculator.Domain\PayrollTaxCalculator.Domain.csproj", "{2A760B63-21BD-4377-B66F-BBF82A27E663}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollTaxCalculator.Application", "PayrollTaxCalculator.Application\PayrollTaxCalculator.Application.csproj", "{075AB96B-E62D-4E23-94DA-E6685578CE1B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollTaxCalculator.Infrastructure", "PayrollTaxCalculator.Infrastructure\PayrollTaxCalculator.Infrastructure.csproj", "{08EBB2AF-33C5-43F1-88E2-889BFCCFEBF0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollTaxCalculator.Api", "PayrollTaxCalculator.Api\PayrollTaxCalculator.Api.csproj", "{B7E9585F-3433-456E-BA0A-70FFBB3D83B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollTaxCalculator.Tests.Unit", "PayrollTaxCalculator.Tests.Unit\PayrollTaxCalculator.Tests.Unit.csproj", "{5842E7AB-1F68-47E8-8305-D699F051B49F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayrollTaxCalculator.Tests.Integration", "PayrollTaxCalculator.Tests.Integration\PayrollTaxCalculator.Tests.Integration.csproj", "{A0BD4234-AE28-41D6-AC7F-FB336B288A65}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2A760B63-21BD-4377-B66F-BBF82A27E663}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A760B63-21BD-4377-B66F-BBF82A27E663}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A760B63-21BD-4377-B66F-BBF82A27E663}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A760B63-21BD-4377-B66F-BBF82A27E663}.Release|Any CPU.Build.0 = Release|Any CPU
+		{075AB96B-E62D-4E23-94DA-E6685578CE1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{075AB96B-E62D-4E23-94DA-E6685578CE1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{075AB96B-E62D-4E23-94DA-E6685578CE1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{075AB96B-E62D-4E23-94DA-E6685578CE1B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08EBB2AF-33C5-43F1-88E2-889BFCCFEBF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08EBB2AF-33C5-43F1-88E2-889BFCCFEBF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08EBB2AF-33C5-43F1-88E2-889BFCCFEBF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08EBB2AF-33C5-43F1-88E2-889BFCCFEBF0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7E9585F-3433-456E-BA0A-70FFBB3D83B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7E9585F-3433-456E-BA0A-70FFBB3D83B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7E9585F-3433-456E-BA0A-70FFBB3D83B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7E9585F-3433-456E-BA0A-70FFBB3D83B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5842E7AB-1F68-47E8-8305-D699F051B49F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5842E7AB-1F68-47E8-8305-D699F051B49F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5842E7AB-1F68-47E8-8305-D699F051B49F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5842E7AB-1F68-47E8-8305-D699F051B49F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A0BD4234-AE28-41D6-AC7F-FB336B288A65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0BD4234-AE28-41D6-AC7F-FB336B288A65}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0BD4234-AE28-41D6-AC7F-FB336B288A65}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A0BD4234-AE28-41D6-AC7F-FB336B288A65}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
