@@ -1,0 +1,131 @@
+<div class="container">
+  <mat-card class="main-card">
+    <mat-card-header>
+      <mat-card-title>{{ title }}</mat-card-title>
+      <mat-card-subtitle>Calcule o imposto de renda sobre folha de pagamento</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="calculate()">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nome Completo</mat-label>
+            <input matInput formControlName="name" placeholder="Digite o nome completo">
+            @if (form.get('name')?.invalid && form.get('name')?.touched) {
+              <mat-error>Nome é obrigatório (mínimo 3 caracteres)</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>CPF</mat-label>
+            <input matInput formControlName="cpf" placeholder="00000000000" (input)="formatCpf($event)" maxlength="11">
+            @if (form.get('cpf')?.invalid && form.get('cpf')?.touched) {
+              <mat-error>CPF inválido (digite apenas números)</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Salário Bruto</mat-label>
+            <span matTextPrefix>R$ </span>
+            <input matInput formControlName="grossSalary" placeholder="0,00" (input)="formatCurrency($event)">
+            @if (form.get('grossSalary')?.invalid && form.get('grossSalary')?.touched) {
+              <mat-error>Salário é obrigatório</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Número de Dependentes</mat-label>
+            <input matInput type="number" formControlName="numberOfDependents" placeholder="0" min="0">
+            @if (form.get('numberOfDependents')?.invalid && form.get('numberOfDependents')?.touched) {
+              <mat-error>Número de dependentes inválido</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="button-row">
+          <button mat-raised-button type="button" (click)="reset()">Limpar</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="loading">
+            @if (loading) {
+              <mat-spinner diameter="20"></mat-spinner>
+            } @else {
+              Calcular
+            }
+          </button>
+        </div>
+      </form>
+
+      @if (result) {
+        <mat-divider class="divider"></mat-divider>
+
+        <div class="result-section">
+          <h3>Resultado do Cálculo</h3>
+
+          <div class="result-info">
+            <div class="info-row">
+              <span class="label">Nome:</span>
+              <span class="value">{{ result.employee.name }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">CPF:</span>
+              <span class="value">{{ formatCpfDisplay(result.employee.cpf) }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Dependentes:</span>
+              <span class="value">{{ result.employee.numberOfDependents }}</span>
+            </div>
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <div class="calculation-details">
+            <div class="detail-row">
+              <span class="label">Salário Bruto:</span>
+              <span class="value">{{ formatToCurrency(result.grossSalary) }}</span>
+            </div>
+            <div class="detail-row deduction">
+              <span class="label">(-) INSS:</span>
+              <span class="value">{{ formatToCurrency(result.inssDeduction) }}</span>
+            </div>
+            @if (result.dependentsDeduction > 0) {
+              <div class="detail-row deduction">
+                <span class="label">(-) Dedução Dependentes:</span>
+                <span class="value">{{ formatToCurrency(result.dependentsDeduction) }}</span>
+              </div>
+            }
+            <div class="detail-row">
+              <span class="label">Base de Cálculo:</span>
+              <span class="value">{{ formatToCurrency(result.taxableIncome) }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Alíquota:</span>
+              <span class="value">{{ result.taxRate }}%</span>
+            </div>
+            @if (result.taxDeduction > 0) {
+              <div class="detail-row">
+                <span class="label">Parcela a Deduzir:</span>
+                <span class="value">{{ formatToCurrency(result.taxDeduction) }}</span>
+              </div>
+            }
+            <div class="detail-row deduction">
+              <span class="label">(-) Imposto de Renda:</span>
+              <span class="value">{{ formatToCurrency(result.incomeTax) }}</span>
+            </div>
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <div class="total-row">
+            <span class="label">Salário Líquido:</span>
+            <span class="value">{{ formatToCurrency(result.netSalary) }}</span>
+          </div>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
