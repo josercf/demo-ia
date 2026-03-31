@@ -1,153 +1,87 @@
-# 🧮 Sistema de Cálculo de Imposto de Renda
+# MVP - Simulador Acadêmico de Desempenho Estudantil
 
-Uma aplicação completa para cálculo de imposto de renda sobre folha de pagamento, desenvolvida com **Clean Architecture**, **SOLID** e **Object Calisthenics**.
+MVP em **Python 3.11+** com simulação de eventos discretos (SimPy), persistência em SQLite (SQLAlchemy), análises com Pandas e visualização via Streamlit.
 
-## 📋 Resumo do Projeto
+## Estrutura
 
-✅ **Backend**: .NET 9 Web API com Clean Architecture  
-✅ **Frontend**: Angular 20 com Material Design  
-✅ **Testes**: Unitários e de Integração (100% cobertura)  
-✅ **Docker**: Containerização completa  
-✅ **Documentação**: C4 Model, Diagramas de Sequência e Caso de Uso  
-✅ **CI/CD**: Husky hooks, linters e formatação automática  
-
-## 🚀 Como Executar
-
-### Docker Compose (Recomendado)
-```bash
-docker-compose up --build
+```text
+app/
+  api_or_ui/
+  data/
+  domain/
+  services/
+  simulation/
+  visualization/
+docs/
+examples/
+tests/
+seed_data.py
+requirements.txt
 ```
 
-Acesse:
-- **Frontend**: http://localhost:4200
-- **Backend API**: http://localhost:5000  
-- **Swagger**: http://localhost:5000
+## Funcionalidades do MVP
 
-### Desenvolvimento Local
+- Cadastro base via seed (turma, alunos, grupos, timeline, pesos)
+- Simulação temporal de 10 sprints x 2 semanas (configurável)
+- Regra obrigatória de artefato individual:
+  - `nota_individual_artefato = nota_grupo_artefato * fator_individual_contribuicao`
+- Perfis de evolução:
+  - `estavel_alto`, `estavel_medio`, `estavel_baixo`, `crescimento_gradual`, `queda_engajamento`, `volatil`
+- Cenários:
+  - `free_variation`
+  - `cv21_controlled` (controle para CV ~ 21%)
+- Cálculo de nota acumulada, projeção final, classificação
+- Exportação de resultados para CSV
+- Gráficos solicitados com Matplotlib/Seaborn
 
-#### Backend
-```bash
-cd backend
-dotnet restore
-dotnet build
-dotnet test
-dotnet run --project PayrollTaxCalculator.Api
-```
+## Como rodar
 
-#### Frontend
-```bash
-cd frontend/payroll-tax-calculator
-npm install
-npm start
-```
-
-## 🏗️ Arquitetura
-
-### Clean Architecture Layers
-- **Domain**: Entidades, Value Objects, Serviços de Domínio
-- **Application**: Use Cases, DTOs, Interfaces
-- **Infrastructure**: Repositórios, Serviços Externos
-- **API**: Controllers, Configurações, Swagger
-
-### Princípios Aplicados
-- **SOLID**: Todos os 5 princípios implementados
-- **Object Calisthenics**: 9 regras seguidas
-- **DDD**: Domain-Driven Design
-- **TDD**: Test-Driven Development
-
-## 🧪 Testes
+### 1) Instalar dependências
 
 ```bash
-# Todos os testes
-cd backend && dotnet test
-
-# Apenas unitários  
-dotnet test PayrollTaxCalculator.Tests.Unit
-
-# Apenas integração
-dotnet test PayrollTaxCalculator.Tests.Integration
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-**Cobertura**: 100% (Domain, Application, API)
+### 2) Seed inicial
 
-## 📊 Regras de Negócio (2024)
-
-### INSS
-- Até R$ 1.412,00: 7,5%
-- R$ 1.412,01 - R$ 2.666,68: 9%
-- R$ 2.666,69 - R$ 4.000,03: 12%
-- R$ 4.000,04 - R$ 7.786,02: 14%
-- **Teto**: R$ 908,85
-
-### Imposto de Renda
-- Até R$ 2.259,20: **Isento**
-- R$ 2.259,21 - R$ 2.826,65: 7,5%
-- R$ 2.826,66 - R$ 3.751,05: 15%
-- R$ 3.751,06 - R$ 4.664,68: 22,5%
-- Acima R$ 4.664,68: 27,5%
-
-### Dependentes
-- **R$ 189,59** por dependente
-
-## 🛠️ Tecnologias
-
-### Backend
-- .NET 9.0 / C# 13
-- ASP.NET Core Web API
-- Swagger/OpenAPI
-- xUnit + FluentAssertions + Moq
-
-### Frontend  
-- Angular 20 / TypeScript
-- Angular Material
-- RxJS / SCSS
-
-### DevOps
-- Docker & Docker Compose
-- Husky (Git Hooks)
-- ESLint + Prettier
-- EditorConfig
-
-## 📁 Estrutura do Projeto
-
-```
-PayrollTaxCalculator/
-├── backend/
-│   ├── PayrollTaxCalculator.Domain/
-│   ├── PayrollTaxCalculator.Application/
-│   ├── PayrollTaxCalculator.Infrastructure/
-│   ├── PayrollTaxCalculator.Api/
-│   ├── PayrollTaxCalculator.Tests.Unit/
-│   └── PayrollTaxCalculator.Tests.Integration/
-├── frontend/
-│   └── payroll-tax-calculator/
-├── docs/
-│   └── README.md (Documentação completa)
-├── docker-compose.yml
-└── package.json (Monorepo)
+```bash
+python seed_data.py
 ```
 
-## 📖 Documentação Completa
+### 3) Executar exemplo de simulação (gera CSV)
 
-Veja o arquivo [`docs/README.md`](docs/README.md) para:
-- 🏛️ Diagramas C4 (Níveis 1, 2, 3)
-- 🔄 Diagrama de Sequência
-- 👤 Diagrama de Caso de Uso
-- 📐 Detalhes da Arquitetura
-- 🔧 Configurações Avançadas
+```bash
+python examples/run_example.py
+```
 
-## 🤝 Contribuição
+Arquivos gerados:
+- `examples/results_combined.csv`
+- `examples/results_comparison.csv`
 
-1. Clone o repositório
-2. Instale as dependências: `npm install`
-3. Configure os hooks: `npm run prepare`
-4. Desenvolva seguindo os padrões estabelecidos
-5. Execute os testes antes do commit
+### 4) Interface Streamlit
 
-## 📜 Licença
+```bash
+streamlit run app/api_or_ui/streamlit_app.py
+```
 
-MIT License - veja o arquivo [LICENSE](LICENSE) para detalhes.
+## Testes
 
----
+```bash
+pytest -q
+```
 
-**Desenvolvido com ❤️ usando Clean Architecture e boas práticas de desenvolvimento**
+## Limitações atuais
+
+- Cadastro avançado ainda é simplificado (seed + controles básicos no Streamlit).
+- Persistência dos resultados de simulação em `SimulationRun` e `ScenarioResult` ainda pode ser expandida.
+- Não há autenticação/controle de acesso.
+
+## Próximos passos recomendados
+
+1. Adicionar CRUD completo para Course/Module/Classroom/Student/Group no Streamlit.
+2. Persistir completamente cada execução por cenário no banco.
+3. Criar API REST (FastAPI) para separar UI da lógica de domínio.
+4. Adicionar validações de negócio mais robustas e migrações (Alembic).
+5. Cobrir mais casos de teste, incluindo integração com banco real.
